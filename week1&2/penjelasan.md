@@ -4,11 +4,11 @@
 
 # Week 1
 ## Download Wireshark
-1. Download melalui link berikut : https://www.wireshark.org/#download
+1. Download disini: https://www.wireshark.org/#download
 
 <img src="../assets/2.png" width="1000" height="500">
 
-pilih sesuai OS masing2
+pilih sesuai OS masing-masing
 
 2. Ini adalah tampilan aplikasi 
 
@@ -29,15 +29,15 @@ labs/INTRO-wireshark-file1.html  dan tampilkan halaman tersebut di browser Anda.
 
 <img src="../assets/3.png">
 
-4. Filtering Data: Perekaman dihentikan (Stop), kemudian filter http diterapkan untuk mengisolasi dan hanya menampilkan paket data yang menggunakan protokol web HTTP.
+4. Filtering Data: Perekaman diStop, Kemudian filter diterapkan untuk hanya menampilkan paket data HTTP.
 
 <img src="../assets/9.png">
 
-5. Identifikasi Paket: Ditemukan paket respons dari server (Paket No. 883) dengan status HTTP/1.1 200 OK, yang menandakan permintaan file berhasil.
+5. Identifikasi Paket:Respons server pada Paket No. 883 berstatus 200 OK, menandakan permintaan file berhasil.
 
 <img src="../assets/10.png">
 
-6. Membaca Payload: Pada panel detail paket, bagian Line-based text data diekspansi untuk melihat isi paket. Terlihat jelas source code HTML secara plaintext yang berisi pesan: "Congratulations! You've downloaded the first Wireshark lab file!".
+6. Membaca Payload: Saat bagian Line-based text data diekspansi, terlihat source code HTML plaintext dengan pesan: 'Congratulations! You've downloaded the first Wireshark lab file!.
 
 <img src="../assets/11.png">
 <img src="../assets/12.png">

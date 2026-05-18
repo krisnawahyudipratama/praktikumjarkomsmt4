@@ -7,37 +7,14 @@
 
 <img src="../assets/week7/1.png">
 
-Bagian ini adalah tahap persiapan agar program bisa berkomunikasi lewat jaringan.
-
-- from socket import *: Mengimpor modul socket agar kita bisa menggunakan fungsi-fungsi jaringan.
-
-- serverName = "localhost": Menentukan alamat server tujuan. "localhost" berarti server berada di komputer yang sama.
-
-- serverPort = 12000: Menentukan "pintu" (port) mana yang akan diketuk pada server.
-
-- clientSocket = socket(AF_INET, SOCK_DGRAM):
-
-- - AF_INET: Menandakan kita menggunakan alamat IPv4.
-
-- - SOCK_DGRAM: Menandakan bahwa koneksi ini menggunakan protokol UDP (bukan TCP). UDP bersifat connectionless, artinya data dikirim tanpa perlu membuat koneksi tetap terlebih dahulu.
-
+Tahap inisialisasi jaringan ini dimulai dengan mengimpor modul socket melalui from socket import *. Alamat dan port tujuan diatur pada komputer lokal (serverName = "localhost") dengan nomor pintu serverPort = 12000. Terakhir, perintah clientSocket = socket(AF_INET, SOCK_DGRAM) digunakan untuk membuat socket berbasis IPv4 (AF_INET) dengan protokol UDP (SOCK_DGRAM) yang mengirim data secara connectionless tanpa perlu jabat tangan di awal.
 ---
 
 2. Perulangan Utama dan Pengiriman Pesan
 
 <img src="../assets/week7/2.png">
 
-Bagian ini mengatur logika interaksi pengguna dan cara pengiriman datanya.
-
-- while running :: Membuat program terus berjalan agar user bisa mengirim pesan berkali-kali.
-
-- message = input("> "): Mengambil input teks dari keyboard user.
-
-- if message.lower() == "exit" :: Logika untuk keluar. Jika user mengetik "exit", program akan memberi tahu server, lalu mengubah status running menjadi False untuk menghentikan perulangan.
-
-- message.encode(): Sangat penting! Socket hanya bisa mengirim data dalam bentuk bytes (angka biner), bukan teks string biasa. Fungsi ini mengubah teks menjadi format byte agar bisa dikirim lewat kabel jaringan.
-
-- sendto(...): Fungsi khusus UDP untuk mengirim data. Karena UDP tidak punya koneksi tetap, kita harus menyertakan isi pesan dan alamat tujuan (IP & Port) setiap kali mengirim sesuatu.
+Bagian logika interaksi ini memanfaatkan perulangan while running agar pengguna dapat terus memasukkan input teks melalui message = input("> "). Jika pengguna mengetik "exit", program otomatis memicu logika keluar untuk menghentikan perulangan. Sebelum data dikirim menggunakan fungsi sendto(...)—yang wajib menyertakan alamat tujuan di setiap paket karena sifat UDP yang connectionless—teks tersebut harus dikonversi ke format bytes terlebih dahulu menggunakan perintah message.encode().
 
 ---
 

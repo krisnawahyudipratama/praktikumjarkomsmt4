@@ -7,18 +7,17 @@
 
 1. Inisialisasi TCP Socket
 
-- SOCK_STREAM: Inilah "tanda pengenal" bahwa kita menggunakan protokol TCP. Berbeda dengan UDP yang main kirim saja, TCP bersifat connection-oriented. Artinya, harus ada jabat tangan (handshake) di awal.
+SOCK_STREAM: Indikator penggunaan protokol TCP yang bersifat connection-oriented (membutuhkan handshake di awal), berbeda dengan UDP.
 
-- clientSocket.connect((serverName, serverPort)): Ini baris yang paling penting. Sebelum bisa mengirim data, client harus membangun koneksi stabil ke server. Di balik layar, baris ini memicu proses TCP Three-Way Handshake.
+clientSocket.connect((serverName, serverPort)): Baris krusial untuk membangun koneksi stabil ke server dengan memicu proses TCP Three-Way Handshake sebelum data dikirim.
 
 ---
 
 2. Pengiriman Data yang Lebih Simpel
 
-- clientSocket.send(sentence.encode()): Perhatikan bahwa di sini kita hanya menggunakan .send(), bukan .sendto().
+-clientSocket.send(sentence.encode()): Menggunakan fungsi .send(), bukan .sendto().
 
-- Kenapa tidak perlu alamat lagi? Karena koneksi sudah terjalin (sudah "nyambung" lewat telepon). Jadi, program sudah tahu persis ke mana data tersebut harus mengalir tanpa perlu dituliskan ulang alamat tujuannya setiap kali mengirim pesan.
-
+-Alasan Tanpa Alamat: Karena koneksi TCP sudah terjalin sejak awal, program sudah mengetahui tujuan pengiriman data secara otomatis tanpa perlu menuliskan kembali alamat IP dan port server.
 ---
 
 3. Penerimaan Data

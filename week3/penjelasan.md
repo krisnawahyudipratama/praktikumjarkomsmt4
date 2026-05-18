@@ -1,14 +1,21 @@
 #### Nama :KRISNA WAHYUDI PRATAMA
+
 #### NIM : 103072400048
+
 #### Kelas : IF-04-04
+
 # Week 3
+
 ## HTTP
+
 ### Penjelasan
+
 1. Basic HTTP GET/Response Interaction
 
 Pada percobaan ini dilakukan pengambilan file HTML sederhana tanpa objek tambahan.
 
 Langkah - langkah :
+
 - Jalankan browser
 - Mulai capture menggunakan Wireshark, lalu ketik http pada filter.
 - Masukan link berikut di web : http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file1.html
@@ -36,6 +43,7 @@ Karena file yang diminta berukuran kecil, maka respon server dikirim dalam satu 
 Pada percobaan ini dilakukan akses halaman yang sama sebanyak dua kali untuk melihat mekanisme caching.
 
 Langkah - langkah :
+
 - Jalankan browser
 - Mulai capture menggunakan Wireshark, lalu ketik http pada filter.
 - Masukan link berikut di web : http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file2.html
@@ -61,6 +69,7 @@ Mekanisme ini digunakan untuk:
 3. Retrieving Long Documents
 
 Langkah - langkah :
+
 - Jalankan browser
 - Mulai capture menggunakan Wireshark, lalu ketik http pada filter.
 - Masukan link berikut di web : http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file3.html
@@ -90,6 +99,7 @@ Hal ini menunjukkan bahwa:
 Pada percobaan berikutnya, halaman web yang diakses mengandung objek tambahan seperti gambar.
 
 Langkah - langkah :
+
 - Jalankan browser
 - Mulai capture menggunakan Wireshark, lalu ketik http pada filter.
 - Masukan link berikut di web : http://gaia.cs.umass.edu/wireshark-labs/HTTP-wireshark-file4.html
@@ -134,6 +144,7 @@ Sehingga dapat disimpulkan bahwa, HTTP tanpa enkripsi tambahan (HTTPS) tidak ama
 ---
 
 ## Kesimpulan
-Pada praktikum kali ini, dapat disimpulkan bahwa protokol HTTP bekerja dengan mekanisme komunikasi request dan response antara client dan server. Melalui Wireshark, terlihat bahwa setiap akses halaman web diawali dengan pengiriman HTTP GET oleh client dan direspon oleh server dengan status tertentu seperti 200 OK. Selain itu, satu halaman web tidak selalu hanya terdiri dari satu request, melainkan dapat menghasilkan banyak request tambahan apabila terdapat objek seperti gambar atau file lain yang terpisah dari HTML utama.
 
-Selain itu, HTTP juga memiliki mekanisme tambahan seperti caching melalui Conditional GET untuk meningkatkan efisiensi, serta kemampuan menangani pengiriman data besar dengan membagi data menjadi beberapa segmen TCP. Pada sisi keamanan, penggunaan HTTP Authentication dengan encoding Base64 menunjukkan bahwa data sensitif belum sepenuhnya aman tanpa penggunaan protokol tambahan seperti HTTPS.
+Praktikum ini membuktikan bahwa HTTP bekerja melalui mekanisme request-response antara client (HTTP GET) dan server (kode status seperti 200 OK). Satu halaman web dapat memicu banyak request tergantung jumlah objek di dalamnya. Untuk efisiensi, HTTP memanfaatkan caching via Conditional GET dan segmentasi TCP untuk data besar. Dari sisi keamanan, HTTP Authentication yang hanya menggunakan encoding Base64 menunjukkan bahwa protokol ini belum aman tanpa dukungan HTTPS.
+
+--
